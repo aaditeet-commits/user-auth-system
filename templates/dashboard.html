@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — HR System{% endblock %}
+{% block content %}
+<div class="dashboard-body">
+    <div class="dashboard-header">
+        <span class="badge">✅ Authenticated</span>
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </div>
+    <div class="welcome-card">
+        <div style="font-size:3rem; margin-bottom:16px;">👋</div>
+        <h2>Hello, {{ name }}!</h2>
+        <p>You have successfully logged into the HR Management System.</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Verify OTP{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="logo">
+        <div class="logo-icon">🔐</div>
+        <h1>Enter OTP</h1>
+        <p class="subtitle">Check your email for the 6-digit OTP</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+        <div class="form-group">
+            <label>One Time Password</label>
+            <input type="text" name="otp" placeholder="Enter 6-digit OTP" maxlength="6"
+                   pattern="\d{6}" required autofocus style="letter-spacing:0.3em; font-size:1.3rem; text-align:center;">
+        </div>
+        <button type="submit" class="btn">Verify OTP</button>
+    </form>
+
+    <p class="link"><a href="{{ url_for('forgot_password') }}">← Resend OTP</a></p>
+</div>
+{% endblock %}
